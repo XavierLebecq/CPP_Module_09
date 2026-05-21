@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:40:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/05/21 21:23:54 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/05/21 21:48:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ int	RPN::process(const std::string &str)
 			_stack.pop();
 			int j = _stack.top();
 			_stack.pop();
-			_stack.push(compute(j,ii, token));
+			_stack.push(compute(j, i, token));
 		}
 		else
 			throw std::runtime_error("invalid token");

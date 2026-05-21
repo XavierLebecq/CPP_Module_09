@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 21:29:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/05/21 00:41:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/05/21 21:46:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	BitcoinExchange::fill_map(const std::string &data)
 	if (!in)
 	{
 		std::cerr << "Error ifstream open file" << std::endl;
-		
+		return;
 	}
 	std::string	line;
 	std::getline(in, line);
@@ -44,7 +44,7 @@ void	BitcoinExchange::fill_map(const std::string &data)
 		getline(ss, date, ',');
 		getline(ss, value);
 
-		_data[date] = atof(date.c_str());
+		_data[date] = atof(value.c_str());
 	}
 	in.close();
 }
@@ -55,6 +55,12 @@ bool	BitcoinExchange::check_date(const std::string &date)
 		return (false);
 	if (date[4] != '-' || date[7] != '-')
 		return (false);
+
+	for (int i = 0; i < 10; i++)
+	{
+		if (i != 4 && i != 7 && !std::isdigit(date[i]))
+			return (false);
+	}
 	return (true);
 }
 
@@ -67,7 +73,7 @@ bool	BitcoinExchange::check_value(float value)
 	}
 	if (value > 1000)
 	{
-		std::cout << "Number too big" << std::endl;
+		std::cerr << "Number too big" << std::endl;
 		return (false);
 	}
 	return (true);
@@ -101,7 +107,7 @@ void	BitcoinExchange::input(const std::string &input)
 
 		if (!check_date(date))
 		{
-			std::cerr << "Bad date" << date << std::endl;
+			std::cerr << "Bad date: " << date << std::endl;
 			continue;
 		}
 
@@ -113,8 +119,15 @@ void	BitcoinExchange::input(const std::string &input)
 
 		it = _data.lower_bound(date);
 
-		if (it != _data.begin() && it->first != date)
+		if (it == _data.end() || it->first!= date)
+		{
+			if (it == _data.begin())
+			{
+				std::cerr << "Error: no valid date in database" << std::endl;
+				continue;
+			}
 			it--;
+		}	
 
 		float result = value_f * it->second;
 
