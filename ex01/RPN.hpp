@@ -23,7 +23,7 @@ class RPN
 	private:
 		std::stack<int> _stack;
 		bool	isOperator(const std::string &ope) const;
-		int	compute(int a, int b, const std::string &ope) const;
+		int	compute(int nbr1, int nbr2, const std::string &ope) const;
 	public:
 		RPN();
 		RPN(const RPN &obj);

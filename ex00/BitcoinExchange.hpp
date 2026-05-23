@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 21:29:37 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/05/21 21:45:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/05/22 11:31:34 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 #include <string>
 #include <cstdlib>
 #include <cctype>
+#include <algorithm>
 
 class BitcoinExchange
 {

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 21:29:52 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/05/21 21:46:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/05/22 11:34:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,34 @@ bool	BitcoinExchange::check_date(const std::string &date)
 		if (i != 4 && i != 7 && !std::isdigit(date[i]))
 			return (false);
 	}
+
+	int	year, month, day;
+
+	std::stringstream ssd(date);
+
+	ssd >> year;
+	ssd.ignore(1, '-');
+	ssd >> month;
+	ssd.ignore(1, '-');
+	ssd >> day;
+
+	if(!month || month > 12 || !day || day > 31)
+			return(false);
+
+	int	tab[] = {2, 4, 6, 9, 11};
+	if (day > 30 && std::find(tab, tab + sizeof(tab) / sizeof(int), month)
+		!= tab + sizeof(tab) / sizeof(int))
+		return (false);
+
+	if (month == 2)
+	{
+		if (day > 29)
+			return (false);
+		bool isLeap_year = (year % 4 == 0 && (year % 100 != 0 ||
+			year % 400 == 0));
+		if (day == 29 && !isLeap_year)
+			return (false);
+	}
 	return (true);
 }
 
@@ -78,7 +106,9 @@ bool	BitcoinExchange::check_value(float value)
 	}
 	return (true);
 }
-
+/*
+2011-01-03 | 3
+*/
 void	BitcoinExchange::input(const std::string &input)
 {
 	std::ifstream	in(input.c_str());
@@ -114,16 +144,13 @@ void	BitcoinExchange::input(const std::string &input)
 		float value_f = atof(value.c_str());
 		if (!check_value(value_f))
 			continue;
-
 		std::map<std::string, float>::iterator	it;
-
-		it = _data.lower_bound(date);
-
+		it = _data.lower_bound(date); 
 		if (it == _data.end() || it->first!= date)
 		{
 			if (it == _data.begin())
 			{
-				std::cerr << "Error: no valid date in database" << std::endl;
+				std::cerr << "Error: no valid date in database for: (" << date << ")" << std::endl;
 				continue;
 			}
 			it--;

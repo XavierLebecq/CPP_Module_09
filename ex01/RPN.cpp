@@ -34,18 +34,16 @@ int	RPN::compute(int nbr1, int nbr2, const std::string &ope) const
 {
 	if (ope == "+")
 		return (nbr1 + nbr2);
-	if (ope == "-")
+	else if (ope == "-")
 		return (nbr1 - nbr2);
-	if (ope == "*")
+	else if (ope == "*")
 		return (nbr1 * nbr2);
-	if (ope == "/")
+	else
 	{
 		if (nbr2 == 0)
 			throw std::runtime_error("Division by zero");
 		return (nbr1 / nbr2);
-
 	}
-	throw std::runtime_error("invalid operator");
 }
 
 int	RPN::process(const std::string &str)
